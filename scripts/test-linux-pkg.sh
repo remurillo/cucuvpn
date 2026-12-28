@@ -124,14 +124,23 @@ SYS_OK=1
 for f in \
   /usr/lib/systemd/system/cucu-vpnd.service \
   /usr/lib/modules-load.d/cucu-vpn.conf \
-  /usr/share/polkit-1/actions/com.cucuvpn.manage.policy \
-  /usr/share/doc/cucu-vpn/LICENSE; do
+  /usr/share/polkit-1/actions/com.cucuvpn.manage.policy; do
   if [[ ! -f "${f}" ]]; then
     echo "Falta archivo de sistema: ${f}"
     SYS_OK=0
   fi
 done
-if (( SYS_OK == 1 )) && python3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.cucuvpn.manage.policy')"; then
+# Los contenedores oficiales de Ubuntu/Fedora excluyen /usr/share/doc (nodocs),
+# así que verificamos LICENSE directamente en el índice del paquete instalado.
+LIC_OK=0
+if [[ "${PKG_PATH}" == *.deb ]] && dpkg-deb -c "${PKG_PATH}" | grep -q 'usr/share/doc/cucu-vpn/LICENSE'; then
+  LIC_OK=1
+elif [[ "${PKG_PATH}" == *.rpm ]] && rpm -qpl "${PKG_PATH}" | grep -q '/usr/share/doc/cucu-vpn/LICENSE'; then
+  LIC_OK=1
+else
+  echo "Falta /usr/share/doc/cucu-vpn/LICENSE dentro del paquete"
+fi
+if (( SYS_OK == 1 && LIC_OK == 1 )) && python3 -c "import xml.etree.ElementTree as ET; ET.parse('/usr/share/polkit-1/actions/com.cucuvpn.manage.policy')"; then
   record_check "Systemd, polkit y licencia" "PASS" "service, modules-load, policy XML y LICENSE OK"
 else
   record_check "Systemd, polkit y licencia" "FAIL" "falta archivo o XML de polkit inválido"
