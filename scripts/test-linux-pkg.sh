@@ -133,9 +133,12 @@ done
 # Los contenedores oficiales de Ubuntu/Fedora excluyen /usr/share/doc (nodocs),
 # así que verificamos LICENSE directamente en el índice del paquete instalado.
 LIC_OK=0
-if [[ "${PKG_PATH}" == *.deb ]] && dpkg-deb -c "${PKG_PATH}" | grep -q 'usr/share/doc/cucu-vpn/LICENSE'; then
-  LIC_OK=1
-elif [[ "${PKG_PATH}" == *.rpm ]] && rpm -qpl "${PKG_PATH}" | grep -q '/usr/share/doc/cucu-vpn/LICENSE'; then
+if [[ "${PKG_PATH}" == *.deb ]]; then
+  PKG_FILES="$(dpkg-deb -c "${PKG_PATH}")"
+else
+  PKG_FILES="$(rpm -qpl "${PKG_PATH}")"
+fi
+if grep -q 'usr/share/doc/cucu-vpn/LICENSE' <<< "${PKG_FILES}"; then
   LIC_OK=1
 else
   echo "Falta /usr/share/doc/cucu-vpn/LICENSE dentro del paquete"
