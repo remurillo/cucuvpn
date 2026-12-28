@@ -1,0 +1,23 @@
+[Unit]
+Description=CucuVPN: túnel WireGuard con exclusión de apps
+Documentation=file:///usr/share/doc/cucu-vpn/README.md
+After=network-pre.target systemd-resolved.service
+Wants=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/cucu-vpn/cucu-vpnd
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=full
+# wg solo lee configuraciones de /etc/wireguard (AppArmor en Ubuntu).
+ReadWritePaths=-/etc/wireguard
+# Opciones y túnel a reanudar con el kill switch (/var/lib/cucu-vpn).
+StateDirectory=cucu-vpn
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

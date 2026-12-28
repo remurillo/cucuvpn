@@ -1,0 +1,30 @@
+name: cucu_vpn
+description: "CucuVPN: cliente WireGuard con exclusión de apps para Ubuntu y Fedora."
+publish_to: 'none'
+version: 1.0.0+18
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  path: ^1.9.0
+  file_picker: ^13.3.3
+  crypto: ^3.0.8
+  ed25519_edwards: ^0.3.2
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+    - assets/tray/
+    - assets/idiomas/
+    - assets/licencias/

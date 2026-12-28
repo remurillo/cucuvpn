@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=CucuVPN
+Comment=VPN WireGuard con exclusión de apps
+Exec=/opt/cucu-vpn/cucu_vpn
+Icon=cucu-vpn
+StartupNotify=true
+Terminal=false
+Categories=Network;Security;
+Keywords=vpn;wireguard;túnel;
+StartupWMClass=com.cucuvpn.app

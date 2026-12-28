@@ -1,0 +1,33 @@
+# Flutter / CMake
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/.idea/
+app/*.iml
+app/coverage/
+
+# Binarios y paquetes generados
+daemon/bin/
+packaging/cache/
+dist/
+*.deb
+*.rpm
+
+# Configuraciones WireGuard reales y claves privadas
+*.conf
+!packaging/files/*.conf
+!app/assets/**/*.conf
+*.pem
+*.key
+.env
+.env.*
+publicar.env
+
+# Temporales
+*.swp
+*.log
+.DS_Store
+Captura*.png
+
+# Copia del historial (git bundle)
+*.bundle
